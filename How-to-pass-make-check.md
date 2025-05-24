@@ -25,3 +25,11 @@ More dangerous test:
 ```
 make installcheck REGRESS_OPTS="--dlpath=. --load-extension=pg_stat_statements --load-extension=pg_mentor"
 ```
+
+After the test establish connection to the `regression` database and discover if any prepared statements have `refcounter > 0`. At the end of the test, without any concurrent transactions and statements, prepared in the current backend, all the records should have the `refcounter` field == 0. To do this, use the query like the folowing:
+```
+SELECT ps.*, ss.query
+FROM pg_mentor_show_prepared_statements(-1) ps
+  JOIN pg_stat_statements ss USING (queryid)
+WHERE ps.refcounter > 0;
+```
