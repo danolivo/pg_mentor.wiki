@@ -23,5 +23,5 @@ We don't install extension into the `regression` database yet. So, nothing must 
 More dangerous test:
 
 ```
-make installcheck REGRESS_OPTS="--load-extension=pg_stat_statements --load-extension=pg_mentor"
+make installcheck REGRESS_OPTS="--dlpath=. --load-extension=pg_stat_statements --load-extension=pg_mentor"
 ```
